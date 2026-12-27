@@ -1,0 +1,304 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #1a0033, #4a0066, #2d004d);
+  min-height: 100vh;
+  overflow-x: hidden;
+  color: #fff;
+}
+
+/* Floating hearts background */
+.hearts-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.heart {
+  position: absolute;
+  font-size: 20px;
+  opacity: 0.6;
+  animation: floatHeart 8s linear infinite;
+}
+
+@keyframes floatHeart {
+  0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+  10% { opacity: 0.7; }
+  90% { opacity: 0.7; }
+  100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+}
+
+/* Pages */
+.page {
+  display: none;
+  min-height: 100vh;
+  padding: 20px;
+  position: relative;
+  z-index: 1;
+  align-items: center;
+  justify-content: center;
+}
+
+.page.active {
+  display: flex;
+}
+
+/* ========== PAGE 1 : Gift Box ========== */
+.gift-container {
+  text-align: center;
+  max-width: 400px;
+}
+
+.main-title {
+  font-family: 'Dancing Script', cursive;
+  font-size: 2.8rem;
+  margin-bottom: 10px;
+  background: linear-gradient(90deg, #ff6b9d, #ffd93d, #ff6b9d);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-size: 200% auto;
+  animation: shimmer 3s linear infinite;
+}
+
+@keyframes shimmer {
+  to { background-position: 200% center; }
+}
+
+.subtitle {
+  font-size: 1.1rem;
+  opacity: 0.85;
+  margin-bottom: 40px;
+}
+
+.gift-box {
+  position: relative;
+  width: 180px;
+  height: 160px;
+  margin: 0 auto 30px;
+  cursor: pointer;
+  transition: transform 0.3s;
+}
+
+.gift-box:hover {
+  transform: scale(1.05);
+}
+
+.gift-box.shake {
+  animation: shake 0.6s ease-in-out;
+}
+
+@keyframes shake {
+  0%, 100% { transform: rotate(0deg); }
+  20% { transform: rotate(-8deg); }
+  40% { transform: rotate(8deg); }
+  60% { transform: rotate(-6deg); }
+  80% { transform: rotate(6deg); }
+}
+
+.box {
+  width: 180px;
+  height: 120px;
+  background: linear-gradient(145deg, #ff4d6d, #c9184a);
+  border-radius: 8px;
+  position: absolute;
+  bottom: 0;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+}
+
+.lid {
+  width: 200px;
+  height: 45px;
+  background: linear-gradient(145deg, #ff6b9d, #ff4d6d);
+  border-radius: 8px 8px 4px 4px;
+  position: absolute;
+  top: 20px;
+  left: -10px;
+  z-index: 2;
+  transition: transform 0.8s ease, top 0.8s ease;
+  transform-origin: bottom center;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+.gift-box.open .lid {
+  transform: rotateX(-110deg);
+  top: -30px;
+}
+
+.ribbon {
+  width: 30px;
+  height: 120px;
+  background: #ffd93d;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  top: 0;
+}
+
+.bow {
+  width: 60px;
+  height: 40px;
+  background: #ffd93d;
+  position: absolute;
+  top: 5px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 50% 50% 0 0;
+  z-index: 3;
+}
+
+.bow::before, .bow::after {
+  content: '';
+  position: absolute;
+  width: 35px;
+  height: 35px;
+  background: #ffd93d;
+  border-radius: 50%;
+  top: 5px;
+}
+
+.bow::before { left: -20px; }
+.bow::after { right: -20px; }
+
+.hint {
+  font-size: 0.95rem;
+  opacity: 0.7;
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
+}
+
+/* ========== Content Cards ========== */
+.content-card {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 24px;
+  padding: 30px 25px;
+  max-width: 520px;
+  width: 100%;
+  text-align: center;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+  animation: fadeInUp 0.8s ease;
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.page-title {
+  font-family: 'Dancing Script', cursive;
+  font-size: 2.4rem;
+  margin-bottom: 25px;
+  color: #ff6b9d;
+  line-height: 1.2;
+}
+
+.long-text {
+  text-align: left;
+  font-size: 1.05rem;
+  line-height: 1.75;
+  opacity: 0.95;
+}
+
+.long-text p {
+  margin-bottom: 18px;
+}
+
+.next-btn, .replay-btn {
+  margin-top: 30px;
+  padding: 14px 36px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 50px;
+  background: linear-gradient(90deg, #ff6b9d, #ff4d6d);
+  color: white;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+  box-shadow: 0 8px 25px rgba(255, 77, 109, 0.4);
+}
+
+.next-btn:hover, .replay-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px rgba(255, 77, 109, 0.55);
+}
+
+/* ========== Final Page ========== */
+.final-page {
+  text-align: center;
+  max-width: 500px;
+  animation: fadeInUp 1s ease;
+}
+
+.big-heart {
+  font-size: 5rem;
+  animation: heartbeat 1.2s infinite;
+  margin-bottom: 15px;
+}
+
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.15); }
+}
+
+.final-title {
+  font-family: 'Dancing Script', cursive;
+  font-size: 3.2rem;
+  margin-bottom: 25px;
+  background: linear-gradient(90deg, #ff6b9d, #ffd93d);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.final-message {
+  font-size: 1.3rem;
+  line-height: 1.8;
+  margin-bottom: 40px;
+  opacity: 0.95;
+}
+
+/* Balloons */
+.balloons {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.balloon {
+  position: absolute;
+  bottom: -100px;
+  font-size: 40px;
+  animation: rise 6s linear forwards;
+}
+
+@keyframes rise {
+  to { transform: translateY(-110vh); opacity: 0; }
+}
+
+/* Mobile Responsive */
+@media (max-width: 480px) {
+  .main-title { font-size: 2.2rem; }
+  .page-title { font-size: 2rem; }
+  .final-title { font-size: 2.6rem; }
+  .long-text { font-size: 0.98rem; }
+  .content-card { padding: 25px 18px; }
+  .gift-box { transform: scale(0.9); }
+}
